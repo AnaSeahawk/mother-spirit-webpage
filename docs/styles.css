@@ -176,3 +176,10 @@
 .member .links { margin-top: 1rem; }
 .founders .subhead:first-child { margin-top: 0; }
 .gathering .note { color: var(--muted); font-size: 1.0625rem; }
+.pair-photo { display: block; width: 100%; height: auto; aspect-ratio: 960 / 604; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin: 0 0 1.25rem; }
+.member-head { display: flex; align-items: center; gap: 1.1rem; margin: 0 0 1rem; }
+.member-head > div { min-width: 0; }
+.member-head h3 { margin: 0 0 0.2rem; }
+.member-head .line { margin: 0; }
+.portrait { flex: none; width: 6.5rem; height: 6.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 0 1.25rem rgba(79, 123, 255, 0.18); }
+@media (min-width: 40rem) { .portrait { width: 7.5rem; height: 7.5rem; } }
