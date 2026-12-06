@@ -168,6 +168,21 @@
 .gathering .meta, .tend .kept { color: var(--faint); font-size: 1rem; letter-spacing: 0.03em; }
 .gathering .links, .tend .links { margin-top: 1rem; }
 .gathering .when { color: var(--teal); font-size: 1.0625rem; }
+/* Two kinds of action button. Register goes straight to booking (Cal.com):
+   filled, the brightest thing on the page. Details goes to a page about the
+   gathering first: outlined in teal, clearly a button, never mistaken for the
+   final step. Give buttons (.give-links) stay small and neutral. */
+.btn-register, .btn-details {
+  display: block; text-align: center; text-decoration: none; border-radius: 999px;
+  font-size: 1.125rem; font-weight: 500; line-height: 1.3; padding: 0.8rem 1.25rem; margin: 1.25rem 0 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.btn-register { color: #0a0c16; background: linear-gradient(90deg, var(--teal), #7fa6ff 55%, var(--violet)); }
+.btn-register:hover { filter: brightness(1.08); }
+.btn-details { color: var(--teal); border: 1.5px solid var(--teal); background: rgba(69, 227, 200, 0.07); }
+.btn-details:hover { background: var(--teal); color: #0a0c16; }
+.btn-register + .note, .btn-details + .note { font-size: 0.9375rem; text-align: center; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .btn-register, .btn-details { transition: none; } }
 .gathering-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin: 0 0 1.1rem; }
 .gatherings .note { color: var(--muted); }
 .tend .work h2 { margin-bottom: 0.75rem; }
