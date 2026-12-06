@@ -15,7 +15,7 @@
   * { box-sizing: border-box; }
   html { background: var(--ink); -webkit-text-size-adjust: 100%; }
   body { margin: 0; }
-  img { max-width: 100%; }
+  img { max-width: 100%; height: auto; }
   body {
     background:
       radial-gradient(60rem 40rem at 50% -8rem, rgba(79, 123, 255, 0.16), transparent 70%),
