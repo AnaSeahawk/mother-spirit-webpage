@@ -34,6 +34,21 @@
   .oc-sky p { color: var(--muted); }
   .oc-give { text-align: center; display: grid; justify-items: center; gap: 0.85rem; margin: 2rem 0; }
   .oc-give p { color: var(--muted); max-width: 30rem; margin: 0; text-wrap: balance; }
+  .oc-ring { margin: 1rem auto 1.5rem; max-width: 26rem; }
+  .ocr { display: block; width: 100%; height: auto; }
+  .ocr-band-out { fill: rgba(178, 100, 255, 0.08); stroke: var(--line); }
+  .ocr-band-in { fill: rgba(69, 227, 200, 0.07); stroke: var(--line); }
+  .ocr-hold { fill: #45e3c8; }
+  .ocr-open { fill: var(--ink); stroke: #45e3c8; stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+  .ocr-seat { fill: #8a55c9; transition: fill .5s; }
+  [data-seat].is-speaking .ocr-seat { fill: #45e3c8; }
+  .ocr-halo { fill: #45e3c8; opacity: 0; }
+  .ocr.has-voice .ocr-halo { animation: ocr-halo 1.8s ease-in-out infinite; }
+  @keyframes ocr-halo { 0%, 100% { opacity: .15; } 50% { opacity: .4; } }
+  .ocr .ct-hand rect { fill: #f2c45a; stroke: var(--ink); stroke-width: .9; }
+  .oc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+  .oc-legend i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }
+  .k-hold { background: #45e3c8; } .k-seat { background: #8a55c9; } .k-open { border: 1.5px dashed #45e3c8; }
 </style>
 </head>
 <body>
@@ -62,7 +77,13 @@
     <p>As the December solstice approaches, the community comes together in a spirit of curiosity, reflection and shared inquiry.</p>
     <p>Every season invites a different quality of attention. This Open Circle offers a space to recognise what is ripening within, to share what is being discovered through individual practice, and to explore what might be cultivated together as a community.</p>
     <p><em>Not a conclusion, but a moment of meeting within the continuing rhythm of life.</em></p>
-    <p class="note">An Open Circle is one ring, every seat the same. A hand goes up, the host invites, and one voice speaks at a time. Come as you are, with experiences, observations, questions and curiosity. Listening is welcome too.</p>
+    <h2 class="subhead" id="held">How an Open Circle is held</h2>
+    <figure class="oc-ring">
+      <svg class="ocr" data-circle-turn data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; an inner ring of those holding the Circle with one seat left open; all around, a ring of everyone else. A hand goes up somewhere around the ring, the ring turns to bring that person to the open seat, and they speak and return."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="../../assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
+      <figcaption class="oc-legend"><span><i class="k-hold"></i>holding the Circle</span><span><i class="k-open"></i>the open seat</span><span><i class="k-seat"></i>everyone else</span></figcaption>
+    </figure>
+    <p>In the inner ring sit those holding the Circle: one person, or as many as six when a Circle leans toward presenting, never more. Beside them, one seat is left open. Everyone else sits all around, listening.</p>
+    <p>Anyone may raise a hand. When invited, they come into the open seat, speak, and return to the ring. Come as you are, with experiences, observations, questions and curiosity. Listening is welcome too.</p>
 
     <h2 class="subhead">The time where you are</h2>
     <ul class="oc-times">
@@ -109,5 +130,6 @@
 
   <footer>Mother Spirit · mother-spirit.com</footer>
 </div>
+<script src="../../assets/circle-turn-v1.js" defer></script>
 </body>
 </html>
