@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gatherings · Mother Spirit</title>
+<title>How we gather · Mother Spirit</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090b15">
 <link rel="canonical" href="https://mother-spirit.com/gatherings/">
@@ -21,6 +21,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="../styles.css?v=20261206b">
+<style>
+  .oc-ring { margin: 0 auto 1.5rem; max-width: 24rem; }
+  .ocr { display: block; width: 100%; height: auto; }
+  .ocr-band-out { fill: rgba(178, 100, 255, 0.08); stroke: var(--line); }
+  .ocr-band-in { fill: rgba(69, 227, 200, 0.07); stroke: var(--line); }
+  .ocr-hold { fill: #45e3c8; }
+  .ocr-open { fill: var(--ink); stroke: #45e3c8; stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+  .ocr-seat { fill: #8a55c9; transition: fill .5s; }
+  [data-seat].is-speaking .ocr-seat { fill: #45e3c8; }
+  .ocr-halo { fill: #45e3c8; opacity: 0; }
+  .ocr.has-voice .ocr-halo { animation: ocr-halo 1.8s ease-in-out infinite; }
+  @keyframes ocr-halo { 0%, 100% { opacity: .15; } 50% { opacity: .4; } }
+  .ocr .ct-hand rect { fill: #f2c45a; stroke: var(--ink); stroke-width: .9; }
+  .oc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+  .oc-legend i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }
+  .k-hold { background: #45e3c8; } .k-seat { background: #8a55c9; } .k-open { border: 1.5px dashed #45e3c8; }
+  .k-hand { width: 1.05em; height: 1.05em; margin-right: .35em; vertical-align: -.15em; fill: #f2c45a; }
+  .gathering .when del { opacity: .7; margin-right: .2em; }
+  .gatherings .posted { margin: 2rem 0 1.5rem; }
+  .practice { font-style: italic; font-size: 1.375rem; line-height: 1.45; text-align: center; margin: 0 0 2rem; }
+  .held-terms { margin: 0 0 1rem; display: grid; gap: .9rem; }
+  .held-terms div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; border-top: 1px solid var(--line); padding-top: .9rem; }
+  .held-terms dt { color: var(--teal); font-size: 1.0625rem; display: flex; align-items: center; gap: .5rem; }
+  .held-terms dt i, .k-none { flex: none; display: inline-block; width: .8em; height: .8em; border-radius: 50%; }
+  .held-terms dt .k-hand { width: 1.15em; height: 1.15em; margin: 0; flex: none; }
+  .held-terms div { grid-template-columns: 9.5rem 1fr; }
+  .held-terms dd { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
+  @media (max-width: 30rem) { .held-terms div { grid-template-columns: 1fr; gap: .2rem; } }
+</style>
 </head>
 <body>
 <div class="page">
@@ -30,42 +59,134 @@
   </nav>
 
   <header class="page-head">
-    <p class="label">Gatherings</p>
-    <h1>Gatherings</h1>
-    <p class="subtitle">Times to meet in voice as well as in writing.</p>
+    <h1>How we gather</h1>
+    <p class="subtitle">Every gathering is an Open Circle.</p>
   </header>
 
   <section class="gatherings">
-    <p>Mother Spirit meets in conversation every day, and now and then in real time. The community call is free and always will be. Circles and salons are smaller, held by members of the community, and offered for a modest exchange that honours the time of those who hold them. The next date of each gathering, and the place to register, is always posted here.</p>
+    <figure class="oc-ring">
+      <svg class="ocr" data-circle-turn data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; the hosts with one seat left open beside them, and the circle all around. A hand goes up, the circle turns to bring that person to the open seat, and they speak and return."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="../assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
+    </figure>
+    <p class="practice">Speak with intention.<br>Listen with attention.<br>Tend the well-being of the circle.</p>
 
-    <h2 class="subhead">Open to all</h2>
+    <dl class="held-terms">
+      <div><dt><i class="k-hold"></i>The hosts</dt><dd>One to three, opening the circle and holding its flow.</dd></div>
+      <div><dt><i class="k-open"></i>The open seat<svg class="k-hand" viewBox="-12 -12 24 24" aria-hidden="true"><g><rect x="-6" y="-8" width="2.8" height="9" rx="1.4"/><rect x="-2.6" y="-10.5" width="2.8" height="11" rx="1.4"/><rect x="0.8" y="-10" width="2.8" height="10.5" rx="1.4"/><rect x="4.2" y="-7.5" width="2.8" height="8.5" rx="1.4"/><rect x="-10.6" y="-1.5" width="2.8" height="8" rx="1.4" transform="rotate(-35 -9.2 2.5)"/><rect x="-6.4" y="-1" width="13.4" height="9.5" rx="3.6"/></g></svg></dt><dd>Raise a hand to be invited to speak in turn.</dd></div>
+      <div><dt><i class="k-seat"></i>The circle</dt><dd>All who gather, listening.</dd></div>
+      <div><dt>By video</dt><dd>About ninety minutes. A quiet, private place keeps what is shared within the circle; headphones with a built-in microphone keep each voice clear. Questions are welcome in the chat.</dd></div>
+    </dl>
+
+    <h2 class="subhead">Free · open to all</h2>
     <article class="gathering">
-      <a href="open-circle/"><img class="gathering-img" src="../assets/gatherings/open-circle-2026-12-13.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk laughing with her hands on her heart, in a city garden in autumn light, pigeons rising around her and a crescent Moon above"></a>
+      <a href="community-call/"><img class="gathering-img" src="../assets/gatherings/open-circle-2026-12-13.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk laughing with her hands on her heart, in a city garden in autumn light, pigeons rising around her and a crescent Moon above"></a>
       <h3>Mother Spirit Community Call</h3>
-      <p class="meta">Once a month · free · hosted by Ana Seahawk</p>
-      <p>An open call for anyone in the community, new or long-standing, to meet, share what has been arising in practice, and ask what has nowhere else to go.</p>
-      <p class="when">Next: Open Circle · <em>The Wisdom We Gather Along the Way</em> · Sunday 13 December 2026</p>
-      <p class="meta">17:00–18:30 UTC · 11:00 AM Mexico City · online · 90 minutes</p>
-      <a class="btn-details" href="open-circle/">Details and registration →</a>
-      <p class="note">Free, offered in the spirit of dāna. Register to receive the meeting link by email.</p>
+      <p class="meta">Hosted by Ana Seahawk</p>
+      <p>For anyone in the community, new or long-standing: share what has been arising in practice, and ask what has nowhere else to go.</p>
+      <p class="when">Free · once a month · online · 90 minutes</p>
+      <a class="btn-details" href="community-call/">Details and the next date →</a>
     </article>
 
-    <h2 class="subhead">Circles &amp; salons</h2>
-    <p class="note">Smaller gatherings with limited seats. Costs are kept modest and vary with how involved each gathering is. The community call is always free.</p>
+    <h2 class="subhead">Circles · US$5 a seat</h2>
+    <article class="gathering">
+      <a href="https://anaseahawk.com/The-Living-Year/pulse-of-life/" target="_blank" rel="noopener"><img class="gathering-img" src="../assets/gatherings/pulse-of-life-hosts.webp" width="900" height="600" loading="lazy" alt="Li Goldragon and Ana Seahawk side by side at dusk by an old stone wall, a gold heartbeat line in the sky above them"></a>
+      <h3>The Pulse of Life</h3>
+      <p class="meta">Hosted by Ana Seahawk, with Li Goldragon</p>
+      <p>A Circle of The Living Year as the Sun enters Capricorn: one cycle turning toward renewal, the other approaching revelation.</p>
+      <p class="when"><del>US$5</del> free · Monday 21 December · 20:30–22:30 UT · online</p>
+      <a class="btn-details" href="https://anaseahawk.com/The-Living-Year/pulse-of-life/" target="_blank" rel="noopener">Details and registration →</a>
+    </article>
+
     <article class="gathering">
       <a href="https://circle.mother-spirit.com/" target="_blank" rel="noopener"><img class="gathering-img" src="../assets/gatherings/womens-shivambu-circle-hosts.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk, Megan Macdonald and Fiona Gardner together in sunlit woodland, mountains behind them"></a>
       <h3>Women’s Shivambu Circle</h3>
-      <p class="meta">Held by Ana Seahawk, Fiona Gardner and Megan Macdonald · US$5 · limited seats</p>
-      <p><em>Body autonomy through direct experience.</em> A circle for women drawn to Shivambu, whether long in practice or only curious. Curiosity is enough.</p>
-      <p class="when">Last gathered: Friday 11 December 2026 · online · 90 minutes</p>
+      <p class="meta">Held by Ana Seahawk, Fiona Gardner and Megan Macdonald</p>
+      <p>A circle for women on Śivāmbu as lived experience: questions, discoveries and shared witness, while each woman’s experience remains her own. <em>Curiosity is enough.</em></p>
+      <p class="when">US$5 a seat · online · 90 minutes</p>
       <a class="btn-details" href="https://circle.mother-spirit.com/" target="_blank" rel="noopener">Details and the next date →</a>
-      <p class="note">The next date is announced first to the circle’s own email list.</p>
     </article>
+
+    <section class="posted" aria-labelledby="posted-h">
+    <div>
+      <h2 id="posted-h">Stay up to date</h2>
+      <p class="promise">Invitations to the monthly call and news of circles. Nothing else.</p>
+    </div>
+    <form class="form" id="keep-posted" action="https://app.kit.com/forms/9993901/subscriptions" method="post" novalidate>
+      <input id="ms-email" name="email_address" type="email" placeholder="your email" autocomplete="email" aria-label="Email address" required>
+      <input id="ms-name" name="fields[first_name]" type="text" placeholder="first name (optional)" autocomplete="given-name" aria-label="First name">
+      <button type="submit">Keep me posted</button>
+    </form>
+    <p class="form-note" id="form-note" aria-live="polite"></p>
+    </section>
 
     <p><a class="back" href="../">← Mother Spirit</a></p>
   </section>
 
   <footer>Mother Spirit · mother-spirit.com</footer>
 </div>
+<script src="../assets/circle-turn-v1.js" defer></script>
+<script>
+  // Signup: same exchange Kit's own embed script performs (reCAPTCHA v3 token + JSON reply),
+  // so subscribers are confirmed on the page instead of on Kit's "One more step" screen.
+  (function () {
+    var SITE_KEY = '6LdkIV0UAAAAABtNVAAP99TC6f_18LiETnPK6ziX'; // Kit's public reCAPTCHA key
+    var form = document.getElementById('keep-posted');
+    var note = document.getElementById('form-note');
+    var email = document.getElementById('ms-email');
+    var button = form.querySelector('button');
+    var captcha;
+
+    function loadCaptcha() {
+      if (captcha) return captcha;
+      captcha = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://www.google.com/recaptcha/api.js?render=' + SITE_KEY;
+        s.onload = function () { grecaptcha.ready(resolve); };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+      return captcha;
+    }
+    email.addEventListener('focus', loadCaptcha, { once: true });
+
+    function say(text, ok) { note.className = ok ? 'form-note done' : 'form-note'; note.textContent = text; }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!email.value || !email.checkValidity()) {
+        say('Enter an email address, like name@example.com.');
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      say('Sending…');
+      var data = new FormData(form);
+      try {
+        await loadCaptcha();
+        data.append('token', await grecaptcha.execute(SITE_KEY, { action: 'formsubmit' }));
+      } catch (err) { data.append('token', ''); }
+      data.append('referrer', document.referrer);
+      data.append('host', location.href);
+      data.append('search', location.search);
+      data.append('ckjs_version', '6');
+      try {
+        var res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json', 'X-CKJS-Version': '6' } });
+        var reply = await res.json();
+        if (reply.status === 'success') {
+          form.hidden = true;
+          say('Thank you. Please check your inbox, and your spam folder, for a confirmation email.', true);
+        } else if (reply.status === 'quarantined' && reply.url) {
+          note.className = 'form-note';
+          note.innerHTML = 'One more step: <a href="' + reply.url + '" target="_blank" rel="noopener">complete a quick check</a> to finish signing up.';
+        } else {
+          say('That didn’t go through. Check the address and try again.');
+        }
+      } catch (err) {
+        form.submit(); // network or script trouble: fall back to Kit's own page
+      } finally {
+        button.disabled = false;
+      }
+    });
+  })();
+</script>
 </body>
 </html>

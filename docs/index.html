@@ -21,6 +21,72 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="styles.css?v=20261206b">
+<style>
+  /* How we gather: the Open Circle, moving */
+  .held .oc-ring { margin: 0 auto 1.25rem; max-width: 22rem; }
+  .ocr { display: block; width: 100%; height: auto; }
+  .ocr-band-out { fill: rgba(178, 100, 255, 0.08); stroke: var(--line); }
+  .ocr-band-in { fill: rgba(69, 227, 200, 0.07); stroke: var(--line); }
+  .ocr-hold { fill: #45e3c8; }
+  .ocr-open { fill: var(--ink); stroke: #45e3c8; stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+  .ocr-seat { fill: #8a55c9; transition: fill .5s; }
+  [data-seat].is-speaking .ocr-seat { fill: #45e3c8; }
+  .ocr-halo { fill: #45e3c8; opacity: 0; }
+  .ocr.has-voice .ocr-halo { animation: ocr-halo 1.8s ease-in-out infinite; }
+  @keyframes ocr-halo { 0%, 100% { opacity: .15; } 50% { opacity: .4; } }
+  .ocr .ct-hand rect { fill: #f2c45a; stroke: var(--ink); stroke-width: .9; }
+  .oc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; margin-top: .6rem; color: var(--muted); font-size: .95rem; }
+  .oc-legend i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }
+  .k-hold { background: #45e3c8; } .k-seat { background: #8a55c9; } .k-open { border: 1.5px dashed #45e3c8; }
+  .k-hand { width: 1.05em; height: 1.05em; margin-right: .35em; vertical-align: -.15em; fill: #f2c45a; }
+  .held h3 { text-align: center; margin-top: .25rem; }
+  .held .when, .held .meta { text-align: center; }
+  .held .meta a { color: var(--muted); text-decoration-color: var(--faint); text-underline-offset: .2em; }
+  .held .meta a:hover { color: var(--text); text-decoration-color: var(--teal); }
+  /* Where we gather: buttons */
+  .gather-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .gl {
+    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--ink-raised);
+    padding: .6rem 1rem; font-size: 1.0625rem; line-height: 1.25;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .gl svg { width: 1.15rem; height: 1.15rem; fill: var(--muted); flex: none; }
+  .gl em { font-style: normal; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  .gl--heart { border-color: rgba(69, 227, 200, 0.45); }
+  .gl--heart em { color: var(--teal); }
+  .gl--wide { grid-column: 1 / -1; }
+  .gl:hover { border-color: var(--teal); color: #ffffff; }
+  .gl:hover svg { fill: var(--teal); }
+  .icon-links { display: flex; justify-content: center; gap: .75rem; margin-top: -1rem; }
+  .icon-links a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 50%; transition: border-color .2s ease; }
+  .icon-links svg { width: 1.2rem; height: 1.2rem; fill: var(--muted); }
+  .icon-links a:hover { border-color: var(--teal); }
+  .icon-links a:hover svg { fill: var(--teal); }
+  @media (max-width: 30rem) { .gather-links { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .gl, .icon-links a { transition: none; } }
+  /* Founding members card and the Water of Life picture */
+  .founders-card { display: grid; justify-items: center; gap: .9rem; text-align: center; text-decoration: none; color: inherit; }
+  .founders-card .btn-details { display: block; width: 100%; margin: .2rem 0 0; }
+  .founders-card:hover .btn-details { background: var(--teal); color: #0a0c16; }
+  .faces { display: flex; justify-content: center; }
+  .faces img { width: 5.25rem; height: 5.25rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink-raised); box-shadow: 0 0 0 1px var(--line), 0 0 1.25rem rgba(79, 123, 255, 0.18); }
+  .faces img + img { margin-left: -.7rem; }
+  .founders-card .names { font-size: 1.25rem; line-height: 1.4; }
+  @media (max-width: 30rem) { .faces img { width: 4.4rem; height: 4.4rem; } }
+  .work-head { display: flex; align-items: center; gap: 1rem; margin: 0 0 .75rem; }
+  .work-head img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+  .tend .work .work-head h2 { margin: 0; }
+  .lead-line { font-style: italic; font-weight: 400; font-size: 1.3125rem; line-height: 1.5; text-align: center; margin: 0 0 1.25rem; text-wrap: balance; }
+  details.conduct summary { cursor: pointer; font-weight: 500; font-size: 1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); list-style: none; display: flex; align-items: center; gap: .6rem; }
+  details.conduct summary::-webkit-details-marker { display: none; }
+  details.conduct summary::after { content: "+"; color: var(--teal); font-size: 1.25rem; letter-spacing: 0; line-height: 1; }
+  details.conduct[open] summary::after { content: "−"; }
+  details.conduct summary:hover { color: var(--text); }
+  details.conduct[open] summary { margin-bottom: .9rem; }
+  .work-links { margin-top: 1.1rem; }
+  .work-links .gl { justify-content: center; background: var(--ink); border-color: rgba(69, 227, 200, 0.35); }
+</style>
 </head>
 <body>
 <div class="page">
@@ -34,7 +100,7 @@
     <h1>Mother Spirit</h1>
     <p class="tagline">Finding inner peace through spirit</p>
     <ul class="practices" aria-label="Practices held in the community">
-      <li>Astrology</li><li>Yoga</li><li>Ayurveda</li><li>Shivambu</li><li>道 Dào</li>
+      <li>Astrology</li><li>Yoga</li><li>Āyurveda</li><li>Śivāmbu</li><li>道 Dào</li>
     </ul>
     <blockquote class="verse" lang="sa">
       <p class="deva">परस्परं भावयन्तः श्रेयः परमवाप्स्यथ</p>
@@ -45,17 +111,32 @@
     <p class="field">Mother Spirit is a field in which people can bring experience into relationship.</p>
   </header>
 
+  <section class="members" aria-labelledby="members-h">
+    <p class="label" id="members-h">Founding members</p>
+    <a class="gathering founders-card" href="founders/">
+      <span class="faces">
+        <img src="assets/faces/ana-seahawk.webp" width="200" height="200" alt="Ana Seahawk" loading="lazy">
+        <img src="assets/faces/li-goldragon.webp" width="200" height="200" alt="Li Goldragon" loading="lazy">
+        <img src="assets/faces/fiona.webp" width="200" height="200" alt="Fiona Gardner" loading="lazy">
+        <img src="assets/faces/megan.webp" width="200" height="200" alt="Megan Macdonald" loading="lazy">
+      </span>
+      <span class="names">Ana Seahawk &amp; Li Goldragon<br>Fiona Gardner · Megan Macdonald</span>
+      <span class="btn-details">Meet us →</span>
+    </a>
+  </section>
+
   <section class="next-call" aria-labelledby="next-h">
-    <p class="label" id="next-h">Next gathering</p>
-    <article class="gathering">
-      <a href="gatherings/open-circle/"><img class="gathering-img" src="assets/gatherings/open-circle-2026-12-13.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk laughing with her hands on her heart, in a city garden in autumn light, pigeons rising around her and a crescent Moon above"></a>
-      <h3>Mother Spirit Community Call</h3>
-      <p class="when">Open Circle · <em>The Wisdom We Gather Along the Way</em> · Sunday 13 December 2026</p>
-      <p class="meta">17:00–18:30 UTC · 11:00 AM Mexico City · online · free</p>
-      <a class="btn-details" href="gatherings/open-circle/">Details and registration →</a>
-      <p class="note">Register to receive the meeting link by email.</p>
+    <h2 class="lead-line" id="next-h">Every gathering is an Open Circle.</h2>
+    <article class="gathering held">
+      <figure class="oc-ring">
+        <svg class="ocr" data-circle-turn data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; the hosts with one seat left open beside them, and the circle all around. A hand goes up, the circle turns to bring that person to the open seat, and they speak and return."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
+        <figcaption class="oc-legend"><span><i class="k-hold"></i>the hosts</span><span><i class="k-open"></i>the open seat</span><span><i class="k-seat"></i>the circle</span><span><svg class="k-hand" viewBox="-12 -12 24 24" aria-hidden="true"><g><rect x="-6" y="-8" width="2.8" height="9" rx="1.4"/><rect x="-2.6" y="-10.5" width="2.8" height="11" rx="1.4"/><rect x="0.8" y="-10" width="2.8" height="10.5" rx="1.4"/><rect x="4.2" y="-7.5" width="2.8" height="8.5" rx="1.4"/><rect x="-10.6" y="-1.5" width="2.8" height="8" rx="1.4" transform="rotate(-35 -9.2 2.5)"/><rect x="-6.4" y="-1" width="13.4" height="9.5" rx="3.6"/></g></svg>a raised hand</span></figcaption>
+      </figure>
+      <h3><a href="gatherings/community-call/">Mother Spirit Community Call</a></h3>
+      <p class="when">Once a month · free</p>
+      <p class="meta"><a href="#keep-posted">Subscribe for the next date ↓</a></p>
+      <a class="btn-details" href="gatherings/">All gatherings →</a>
     </article>
-    <p><a class="back" href="gatherings/">All gatherings →</a></p>
   </section>
 
   <section class="spaces" aria-labelledby="spaces-h">
@@ -64,93 +145,35 @@
       <p class="intro">A person may arrive with certainty. Another may arrive with curiosity. Another may simply observe.</p>
     </div>
 
-    <div class="platform">
-      <h3>Telegram</h3>
-      <ul class="links">
-        <li><a class="heart" href="https://t.me/MotherSpiritGroup" target="_blank" rel="noopener">
-          <span class="name">Mother Spirit Group</span>
-          <span class="what">The private group, where most of the conversation happens.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-        <li><a href="https://t.me/MotherSpiritChannel" target="_blank" rel="noopener">
-          <span class="name">Mother Spirit Channel</span>
-          <span class="what">Announcements only. Read along, no replies.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-      </ul>
+    <div class="gather-links">
+      <a class="gl gl--heart" href="https://t.me/MotherSpiritGroup" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.3 9.5 19.6c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.7c.3-1.1-.4-1.6-1.1-1.3L3.6 11.4c-1.1.4-1.1 1.1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.6.2Z"/></svg><span>Telegram group</span><em>most active</em></a>
+      <a class="gl" href="https://t.me/MotherSpiritChannel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.3 9.5 19.6c.4 0 .6-.2.8-.4l2-1.9 4.1 3c.8.4 1.3.2 1.5-.7l2.7-12.7c.3-1.1-.4-1.6-1.1-1.3L3.6 11.4c-1.1.4-1.1 1.1-.2 1.3l4.1 1.3 9.5-6c.4-.3.9-.1.6.2Z"/></svg><span>Telegram channel</span><em>news</em></a>
+      <a class="gl" href="https://www.facebook.com/groups/849689763918635" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook group</span><em>private</em></a>
+      <a class="gl" href="https://www.facebook.com/profile.php?id=61569087044078" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1Z"/></svg><span>Facebook page</span></a>
+      <a class="gl gl--wide" href="https://matrix.to/#/#motherSpirit:matrix.org" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h3v1.6H4.7v14.8H6V21H3V3Zm18 0v18h-3v-1.6h1.3V4.6H18V3h3Z"/><path d="M7.6 8.6h1.6v.8c.5-.6 1.1-.9 1.9-.9.8 0 1.4.3 1.7.9.5-.6 1.2-.9 2-.9 1.3 0 2.1.8 2.1 2.3v4.8h-1.7v-4.4c0-.8-.3-1.2-1-1.2s-1.2.5-1.2 1.3v4.3h-1.7v-4.4c0-.8-.3-1.2-1-1.2s-1.2.5-1.2 1.3v4.3H7.6V8.6Z"/></svg><span>Matrix</span><em>our oldest home, since 2022</em></a>
+    </div>
+    <div class="icon-links">
+      <a href="https://www.youtube.com/@MotherSpiritCommunity" target="_blank" rel="noopener" aria-label="Mother Spirit on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg></a>
+      <a href="https://x.com/MotherSpiritX" target="_blank" rel="noopener" aria-label="Mother Spirit on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
     </div>
 
-    <div class="platform">
-      <h3>Facebook</h3>
-      <ul class="links">
-        <li><a href="https://www.facebook.com/groups/849689763918635" target="_blank" rel="noopener">
-          <span class="name">Private group</span>
-          <span class="what">A quieter space to share and ask.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-        <li><a href="https://www.facebook.com/profile.php?id=61569087044078" target="_blank" rel="noopener">
-          <span class="name">Page</span>
-          <span class="what">Follow along from Facebook.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </div>
-
-    <div class="platform">
-      <h3>Matrix</h3>
-      <ul class="links">
-        <li><a href="https://matrix.to/#/#motherSpirit:matrix.org" target="_blank" rel="noopener">
-          <span class="name">#MotherSpirit</span>
-          <span class="what">Our oldest home, since 2022, with years of conversation and shared files. Ask here to join the private chat.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </div>
-
-    <div class="platform">
-      <h3>Also</h3>
-      <ul class="links">
-        <li><a href="https://www.youtube.com/@MotherSpiritCommunity" target="_blank" rel="noopener">
-          <span class="name">YouTube</span>
-          <span class="what">@MotherSpiritCommunity</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-        <li><a href="https://x.com/MotherSpiritX" target="_blank" rel="noopener">
-          <span class="name">X</span>
-          <span class="what">@MotherSpiritX</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </div>
-
-    <div class="conduct">
-      <h3>How the spaces are kept</h3>
+    <details class="conduct">
+      <summary>How the spaces are kept</summary>
       <p class="conduct-intro">The task of the space is not to force agreement. It is to preserve enough candor and relational integrity that genuine observation can occur.</p>
       <ul>
+        <li>Some are completely new, others have practised for years. Introduce yourself, or simply listen until ready to join in.</li>
         <li>Speak from your own experience. What suits one body may not suit another, and no one is asked to practise anything.</li>
         <li>Let other people’s experience remain theirs. Ask before you advise.</li>
         <li>What is shared in the private groups stays there. Please don’t screenshot or repost without permission.</li>
         <li>The spaces are closely tended. Selling, spam and personal attacks are removed.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="tend" aria-labelledby="tend-h">
-    <p class="label" id="tend-h">What we tend</p>
-    <div class="work">
-      <h2>The Water of Life</h2>
-      <p>A cooperative archive of firsthand accounts of auto-urine practice, in the lineage of John W. Armstrong’s 1944 book. Each account is retold with light editing, in the contributor’s own voice.</p>
-      <p class="kept">Kept by Ana Seahawk, Fiona Gardner and Megan Macdonald.</p>
-      <ul class="links">
-        <li><a href="https://water.mother-spirit.com/" target="_blank" rel="noopener">
-          <span class="name">Read the observations</span>
-          <span class="what">The archive, its founding document and every account so far.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-        <li><a href="https://water.mother-spirit.com/contribute/" target="_blank" rel="noopener">
-          <span class="name">Share an observation</span>
-          <span class="what">Add an account of your own practice.</span>
-          <span class="go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </div>
+    </details>
   </section>
 
   <section class="posted" aria-labelledby="posted-h">
     <div>
       <h2 id="posted-h">Stay up to date</h2>
-      <p class="promise">Invitations to the monthly community call, with the link to join, news of circles and salons, and the occasional significant update. Nothing else. After signing up, look for a confirmation email; it sometimes lands in spam.</p>
+      <p class="promise">Invitations to the monthly call and news of circles. Nothing else.</p>
     </div>
     <form class="form" id="keep-posted" action="https://app.kit.com/forms/9993901/subscriptions" method="post" novalidate>
       <input id="ms-email" name="email_address" type="email" placeholder="your email" autocomplete="email" aria-label="Email address" required>
@@ -158,6 +181,19 @@
       <button type="submit">Keep me posted</button>
     </form>
     <p class="form-note" id="form-note" aria-live="polite"></p>
+  </section>
+
+  <section class="tend" aria-labelledby="tend-h">
+    <p class="label" id="tend-h">What we tend</p>
+    <div class="work">
+      <div class="work-head"><img src="assets/water-of-life.webp" width="192" height="192" alt="" loading="lazy"><h2>The Water of Life</h2></div>
+      <p>A cooperative archive of firsthand accounts of auto-urine practice, in the lineage of John W. Armstrong’s 1944 book. Each account is retold with light editing, in the contributor’s own voice.</p>
+      <p class="kept">Kept by Ana Seahawk, Fiona Gardner and Megan Macdonald.</p>
+      <div class="gather-links work-links">
+        <a class="gl" href="https://water.mother-spirit.com/" target="_blank" rel="noopener"><span>Read the observations</span></a>
+        <a class="gl" href="https://water.mother-spirit.com/contribute/" target="_blank" rel="noopener"><span>Share an observation</span></a>
+      </div>
+    </div>
   </section>
 
   <section class="seva" aria-label="Seva and dāna">
@@ -237,5 +273,6 @@
     });
   })();
 </script>
+<script src="assets/circle-turn-v1.js" defer></script>
 </body>
 </html>
