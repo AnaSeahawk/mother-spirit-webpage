@@ -168,6 +168,8 @@
 .gathering .meta, .tend .kept { color: var(--faint); font-size: 1rem; letter-spacing: 0.03em; }
 .gathering .links, .tend .links { margin-top: 1rem; }
 .gathering .when { color: var(--teal); font-size: 1.0625rem; }
+.gathering .kind { margin: 0 0 .25rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.held .kind { text-align: center; }
 /* Two kinds of action button. Register goes straight to booking (Cal.com):
    filled, the brightest thing on the page. Details goes to a page about the
    gathering first: outlined in teal, clearly a button, never mistaken for the
@@ -199,3 +201,5 @@
 .member-head .line { margin: 0; }
 .portrait { flex: none; width: 6.5rem; height: 6.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 0 1.25rem rgba(79, 123, 255, 0.18); }
 @media (min-width: 40rem) { .portrait { width: 7.5rem; height: 7.5rem; } }
+
+.oc-held-line { text-align: center; color: var(--muted); max-width: 34rem; margin: 0 auto 1.2rem; }

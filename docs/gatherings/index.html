@@ -34,6 +34,8 @@
   .ocr.has-voice .ocr-halo { animation: ocr-halo 1.8s ease-in-out infinite; }
   @keyframes ocr-halo { 0%, 100% { opacity: .15; } 50% { opacity: .4; } }
   .ocr .ct-hand rect { fill: #f2c45a; stroke: var(--ink); stroke-width: .9; }
+  .ocr .ct-num circle { fill: #45e3c8; stroke: var(--ink); stroke-width: 1.5; }
+  .ocr .ct-num text { fill: var(--ink); font-size: 13px; font-weight: 700; font-family: inherit; }
   .oc-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; margin-top: .6rem; color: var(--muted); font-size: .95rem; }
   .oc-legend i { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }
   .k-hold { background: #45e3c8; } .k-seat { background: #8a55c9; } .k-open { border: 1.5px dashed #45e3c8; }
@@ -65,8 +67,10 @@
 
   <section class="gatherings">
     <figure class="oc-ring">
-      <svg class="ocr" data-circle-turn data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; the hosts with one seat left open beside them, and the circle all around. A hand goes up, the circle turns to bring that person to the open seat, and they speak and return."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="../assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
+      <svg class="ocr" data-circle-turn-order data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; the hosts with one seat left open beside them, and the circle all around. Hands go up one by one at any moment, each numbered by its place in line; the circle turns to bring each in turn to the open seat, to speak."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="../assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
     </figure>
+    <p class="oc-held-line">Anyone in the circle may raise a hand at any moment, even while the circle turns or someone speaks. Hands are taken in the order they rose: the circle turns to bring each voice into the open seat, to speak in turn.</p>
+    <p class="oc-held-line">Two kinds of Circle, held the same way. A <b>Sharing Circle</b> gathers what each voice has lived. An <b>Interactive Learning Circle</b> opens a subject, a little presenting in pictures, then the floor opens to all.</p>
     <p class="practice">Speak with intention.<br>Listen with attention.<br>Tend the well-being of the circle.</p>
 
     <dl class="held-terms">
@@ -76,9 +80,10 @@
       <div><dt>By video</dt><dd>About ninety minutes. A quiet, private place keeps what is shared within the circle; headphones with a built-in microphone keep each voice clear. Questions are welcome in the chat.</dd></div>
     </dl>
 
-    <h2 class="subhead">Free · open to all</h2>
+    <h2 class="subhead">Circles</h2>
     <article class="gathering">
       <a href="community-call/"><img class="gathering-img" src="../assets/gatherings/open-circle-2026-12-13.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk laughing with her hands on her heart, in a city garden in autumn light, pigeons rising around her and a crescent Moon above"></a>
+      <p class="kind">Community Call · Sharing Circle · Dāna</p>
       <h3>Mother Spirit Community Call</h3>
       <p class="meta">Hosted by Ana Seahawk</p>
       <p>For anyone in the community, new or long-standing: share what has been arising in practice, and ask what has nowhere else to go.</p>
@@ -86,9 +91,9 @@
       <a class="btn-details" href="community-call/">Details and the next date →</a>
     </article>
 
-    <h2 class="subhead">Circles · US$5 a seat</h2>
     <article class="gathering">
       <a href="https://anaseahawk.com/The-Living-Year/pulse-of-life/" target="_blank" rel="noopener"><img class="gathering-img" src="../assets/gatherings/pulse-of-life-hosts.webp" width="900" height="600" loading="lazy" alt="Li Goldragon and Ana Seahawk side by side at dusk by an old stone wall, a gold heartbeat line in the sky above them"></a>
+      <p class="kind">The Living Year · Interactive Learning Circle · Free to Book</p>
       <h3>The Pulse of Life</h3>
       <p class="meta">Hosted by Ana Seahawk, with Li Goldragon</p>
       <p>A Circle of The Living Year as the Sun enters Capricorn: one cycle turning toward renewal, the other approaching revelation.</p>
@@ -98,6 +103,7 @@
 
     <article class="gathering">
       <a href="https://circle.mother-spirit.com/" target="_blank" rel="noopener"><img class="gathering-img" src="../assets/gatherings/womens-shivambu-circle-hosts.webp" width="1200" height="800" loading="lazy" alt="Ana Seahawk, Megan Macdonald and Fiona Gardner together in sunlit woodland, mountains behind them"></a>
+      <p class="kind">Women’s Shivambu Circle · Sharing Circle · Paid Seat</p>
       <h3>Women’s Shivambu Circle</h3>
       <p class="meta">Held by Ana Seahawk, Megan Macdonald and Fiona Gardner</p>
       <p>A circle for women on Śivāmbu as lived experience: questions, discoveries and shared witness, while each woman’s experience remains her own. <em>Curiosity is enough.</em></p>
@@ -123,7 +129,7 @@
 
   <footer>Mother Spirit · mother-spirit.com</footer>
 </div>
-<script src="../assets/circle-turn-v1.js" defer></script>
+<script src="../assets/circle-turn-v2.js" defer></script>
 <script>
   // Signup: same exchange Kit's own embed script performs (reCAPTCHA v3 token + JSON reply),
   // so subscribers are confirmed on the page instead of on Kit's "One more step" screen.
