@@ -51,6 +51,15 @@
   .held-terms div { grid-template-columns: 9.5rem 1fr; }
   .held-terms dd { margin: 0; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
   @media (max-width: 30rem) { .held-terms div { grid-template-columns: 1fr; gap: .2rem; } }
+  .held-terms div:has(.held-more) dt { align-self: start; }
+  .held-more { margin-top: .6rem; }
+  .held-more summary { cursor: pointer; color: var(--teal); }
+  .held-more summary:hover { text-decoration: underline; }
+  .held-more ol { margin: .7rem 0 .6rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
+  .held-more li::marker { color: var(--teal); }
+  .held-more li b { color: var(--text); font-weight: 600; }
+  .held-more p { margin: .5rem 0; }
+  .held-more p b { color: var(--text); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -83,8 +92,40 @@
     <h2 class="subhead" id="kinds">Two kinds of Circle</h2>
     <p class="oc-held-line">Both are Open Circles, held the same way. Each card names its kind.</p>
     <dl class="held-terms">
-      <div><dt>Sharing Circle</dt><dd>Gathers what each voice has lived. There is no presenting: the host or hosts open the circle, and experiences, questions and discoveries are shared in turn. About ninety minutes. The Community Call and the Women’s Shivambu Circle are Sharing Circles. <a href="https://anaseahawk.com/conversations/#held-sharing" target="_blank" rel="noopener">How it is held →</a></dd></div>
-      <div><dt>Interactive Learning Circle</dt><dd>Opens a subject. Between a welcome and a closing come three short acts of presenting, in pictures, each followed by an interval where the floor opens to conversation. About two hours. The Pulse of Life is an Interactive Learning Circle. <a href="https://anaseahawk.com/conversations/#held" target="_blank" rel="noopener">How it is held →</a></dd></div>
+      <div><dt>Sharing Circle</dt><dd>Gathers what each voice has lived. There is no presenting: the host or hosts open the circle, and experiences, questions and discoveries are shared in turn. About ninety minutes. The Community Call and the Women’s Shivambu Circle are Sharing Circles.
+        <details class="held-more">
+          <summary>How a Sharing Circle is held</summary>
+          <ol>
+            <li><b>Welcome.</b> The circle opens.</li>
+            <li><b>The theme.</b> A few words to open the subject. In a series, the subject the Learning Circle opened the week before.</li>
+            <li><b>The agreements.</b> How the circle is held is named.</li>
+            <li><b>Arriving.</b> A short meditation, to arrive together.</li>
+            <li><b>Opening round.</b> A name, and one word for how each is arriving. Thirty seconds at most.</li>
+            <li><b>The first question.</b> Drawn from the subject, and named on the Circle’s own page.</li>
+            <li><b>Open circle.</b> A brief reflection from the host, or each host, then the floor opens to everyone.</li>
+            <li><b>Closing round.</b> One word, feeling or image to leave with.</li>
+            <li><b>After.</b> A few minutes to linger, or leave quietly.</li>
+          </ol>
+          <p>The opening round is a greeting, not a story: every voice is heard once, early on. Between shares, the circle takes one quiet breath together.</p>
+          <p><b>The hosts.</b> Often one host, sometimes up to three. Three roles are held either way: the host guides the flow, sitting in the circle as a peer; the guardian watches the pace and holds the pause; the timekeeper keeps the rhythm, so every voice has room. A host alone holds all three.</p>
+          <p><b>Hand or pause.</b> A raised hand is a wish to speak, taken in turn. Anyone may type PAUSE in the chat at any moment: the guardian names it, the circle takes one breath in silence, and carries on. No reason is ever needed.</p>
+        </details></dd></div>
+      <div><dt>Interactive Learning Circle</dt><dd>Opens a subject. Between a welcome and a closing come three short acts of presenting, in pictures, each followed by an interval where the floor opens to conversation. About two hours. The Pulse of Life is an Interactive Learning Circle.
+        <details class="held-more">
+          <summary>How an Interactive Learning Circle is held</summary>
+          <ol>
+            <li><b>Overture.</b> Welcome.</li>
+            <li><b>Act I.</b> Presenting, in pictures.</li>
+            <li><b>Interval I.</b> Conversation.</li>
+            <li><b>Act II.</b> Presenting.</li>
+            <li><b>Interval II.</b> Conversation.</li>
+            <li><b>Act III.</b> Presenting.</li>
+            <li><b>Interval III.</b> Conversation.</li>
+            <li><b>Curtain.</b> Closing.</li>
+          </ol>
+          <p><b>The hosts and presenters.</b> One host, or up to three, opens the circle and holds its flow. The presenters carry the acts, and a host may present too. All are named on each Circle’s page.</p>
+          <p><b>The open seat.</b> Raise a hand to be invited to speak in turn, one at a time and as time allows. Questions are welcome in the chat as well, beginning with QUESTION so the host sees them.</p>
+        </details></dd></div>
     </dl>
 
     <h2 class="subhead" id="seats">How a seat is held</h2>
