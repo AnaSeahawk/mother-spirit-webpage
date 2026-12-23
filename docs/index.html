@@ -23,7 +23,15 @@
 <link rel="stylesheet" href="styles.css?v=20261206b">
 <style>
   /* How we gather: the Open Circle, moving */
-  .next-call > .oc-ring { margin: 0 auto 2rem; max-width: 22rem; }
+  .oc-fold { margin: 0 0 2rem; }
+  .oc-fold summary { cursor: pointer; list-style: none; text-align: center; }
+  .oc-fold summary::-webkit-details-marker { display: none; }
+  .oc-fold .lead-line { margin: 0 0 .35rem; }
+  .oc-cue { color: var(--teal); font-size: 1.0625rem; }
+  .oc-cue::after { content: "+"; margin-left: .45em; }
+  .oc-fold[open] .oc-cue::after { content: "−"; }
+  .oc-fold summary:hover .oc-cue { text-decoration: underline; text-underline-offset: .2em; }
+  .oc-fold .oc-ring { margin: 1.25rem auto 0; max-width: 22rem; }
   .ocr { display: block; width: 100%; height: auto; }
   .ocr-band-out { fill: rgba(178, 100, 255, 0.08); stroke: var(--line); }
   .ocr-band-in { fill: rgba(69, 227, 200, 0.07); stroke: var(--line); }
@@ -131,12 +139,25 @@
     </a>
   </section>
 
+  <section class="series" aria-label="From Plant to Body">
+    <a class="gathering circle-card" href="https://anaseahawk.com/The-Living-Year/from-plant-to-body/" target="_blank" rel="noopener">
+      <img class="gathering-img" src="assets/gatherings/from-plant-to-body.webp" width="1200" height="800" loading="lazy" alt="A wild rose rooted in luminous amber water inside a clear glass flask, within a gold-rimmed roundel">
+      <p class="kind">The Living Year · A series in Circles · Free to Book</p>
+      <h3>From Plant to Body</h3>
+      <p class="when">Free · 30 December to 4 March · online</p>
+      <p class="meta">Hosted by Ana, Fiona and Megan</p>
+      <span class="btn-details">Details →</span>
+    </a>
+  </section>
+
   <section class="next-call" aria-labelledby="next-h">
-    <h2 class="lead-line" id="next-h">Every gathering is an Open Circle.</h2>
-    <figure class="oc-ring">
+    <details class="oc-fold">
+      <summary><h2 class="lead-line" id="next-h">Every gathering is an Open Circle.</h2><span class="oc-cue">See the circle turn</span></summary>
+      <figure class="oc-ring">
         <svg class="ocr" data-circle-turn-order data-r="140" data-inward="60" viewBox="0 0 400 400" role="img" aria-label="An Open Circle seen from above: at the centre the Mother Spirit emblem; the hosts with one seat left open beside them, and the circle all around. Hands go up one by one at any moment, each numbered by its place in line; the circle turns to bring each in turn to the open seat, to speak."><circle class="ocr-band-out" cx="200" cy="200" r="172"/><circle class="ocr-band-in" cx="200" cy="200" r="104"/><image href="assets/emblem.webp" x="166" y="166" width="68" height="68"/><circle class="ocr-halo" data-halo cx="200" cy="120" r="28"/><circle class="ocr-open" cx="200" cy="120" r="14"/><circle class="ocr-hold" cx="280" cy="200" r="14"/><circle class="ocr-hold" cx="200" cy="280" r="14"/><circle class="ocr-hold" cx="120" cy="200" r="14"/><g data-ring><g data-seat><circle class="ocr-seat" cx="200.0" cy="60.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="68.4" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="337.9" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="321.2" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="290.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="247.9" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="200.0" cy="340.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="331.6" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="307.2" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="270.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="224.3" r="11"/></g><g data-seat><circle class="ocr-seat" cx="62.1" cy="175.7" r="11"/></g><g data-seat><circle class="ocr-seat" cx="78.8" cy="130.0" r="11"/></g><g data-seat><circle class="ocr-seat" cx="110.0" cy="92.8" r="11"/></g><g data-seat><circle class="ocr-seat" cx="152.1" cy="68.4" r="11"/></g></g></svg>
         <figcaption class="oc-legend"><span><i class="k-hold"></i>the hosts</span><span><i class="k-open"></i>the open seat</span><span><i class="k-seat"></i>the circle</span><span><svg class="k-hand" viewBox="-12 -12 24 24" aria-hidden="true"><g><rect x="-6" y="-8" width="2.8" height="9" rx="1.4"/><rect x="-2.6" y="-10.5" width="2.8" height="11" rx="1.4"/><rect x="0.8" y="-10" width="2.8" height="10.5" rx="1.4"/><rect x="4.2" y="-7.5" width="2.8" height="8.5" rx="1.4"/><rect x="-10.6" y="-1.5" width="2.8" height="8" rx="1.4" transform="rotate(-35 -9.2 2.5)"/><rect x="-6.4" y="-1" width="13.4" height="9.5" rx="3.6"/></g></svg>a raised hand</span></figcaption>
       </figure>
+    </details>
     <article class="gathering held">
       <p class="kind">Community Call · Sharing Circle · Dāna</p>
       <h3><a href="gatherings/community-call/">Mother Spirit Community Call</a></h3>
